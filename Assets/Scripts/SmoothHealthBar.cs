@@ -1,35 +1,47 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 public class SmoothHealthBarView : HealthView
 {
     [SerializeField] private Slider _smoothHealthBar;
+    [SerializeField] private float _smoothTime = 0.5f;
 
-    [SerializeField] private float _smoothSpeed = 5f;
-
-    private float _targetNormalized;
-    private float _currentNormalized;
-
-    protected override void OnHealthChanged(int currentHealth)
-    {
-        _targetNormalized = (float)currentHealth / _health.MaxHealth;
-    }
+    private Coroutine _smoothCoroutine;
 
     private void Start()
     {
         if (_health != null)
         {
-            _currentNormalized = (float)_health.CurrentHealth / _health.MaxHealth;
-            _targetNormalized = _currentNormalized;
-            _smoothHealthBar.value = _currentNormalized;
+            _smoothHealthBar.value = (float)_health.CurrentHealth / _health.MaxHealth;
         }
     }
 
-    private void Update()
+    protected override void OnHealthChanged(int currentHealth)
     {
-        if (_health == null || _smoothHealthBar == null) return;
+        if (_smoothCoroutine != null)
+            StopCoroutine(_smoothCoroutine);
 
-        _currentNormalized = Mathf.MoveTowards(_currentNormalized, _targetNormalized, _smoothSpeed * Time.deltaTime);
-        _smoothHealthBar.value = _currentNormalized;
+        _smoothCoroutine = StartCoroutine(SmoothChange(currentHealth));
+    }
+
+    private IEnumerator SmoothChange(int targetHealth)
+    {
+        float targetNormalized = (float)targetHealth / _health.MaxHealth;
+        float startNormalized = _smoothHealthBar.value;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < _smoothTime)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float t = elapsedTime / _smoothTime;
+            _smoothHealthBar.value = Mathf.Lerp(startNormalized, targetNormalized, t);
+
+            yield return null;
+        }
+
+        _smoothHealthBar.value = targetNormalized;
+        _smoothCoroutine = null;
     }
 }
