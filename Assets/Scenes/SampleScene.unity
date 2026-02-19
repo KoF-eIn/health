@@ -205,7 +205,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 860546941}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: HealthTester, Assembly-CSharp
         m_MethodName: Damage
         m_Mode: 1
@@ -267,7 +267,10 @@ GameObject:
   - component: {fileID: 93630096}
   - component: {fileID: 93630095}
   - component: {fileID: 93630094}
-  - component: {fileID: 93630093}
+  - component: {fileID: 93630101}
+  - component: {fileID: 93630100}
+  - component: {fileID: 93630099}
+  - component: {fileID: 93630098}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -275,23 +278,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &93630093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 93630092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a197077ee4da00f4da511a00b71d38a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _health: {fileID: 817696591}
-  _healthText: {fileID: 615409461}
-  _healthBar: {fileID: 998848611}
-  _smoothHealthBar: {fileID: 915564896}
-  _smoothSpeed: 0.3
 --- !u!114 &93630094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -379,6 +365,66 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &93630098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93630092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd97b91453a3da48981c57f35968c33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: {fileID: 817696591}
+  _damageButton: {fileID: 55211375}
+  _healButton: {fileID: 649218453}
+  _damageAmount: 10
+  _healAmount: 10
+--- !u!114 &93630099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93630092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b4427cb5aabc24a997702c95c058ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: {fileID: 817696591}
+  _smoothHealthBar: {fileID: 915564896}
+  _smoothSpeed: 0.3
+--- !u!114 &93630100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93630092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7be73d93528ba64b9d7a5a2fcc1c6a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: {fileID: 817696591}
+  _healthBar: {fileID: 998848611}
+--- !u!114 &93630101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93630092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e405fd22b10499f44b32d9145cdecdde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: {fileID: 817696591}
+  _healthText: {fileID: 615409461}
 --- !u!1 &319317767
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,7 +737,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 860546941}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: HealthTester, Assembly-CSharp
         m_MethodName: Heal
         m_Mode: 1
@@ -916,53 +962,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &860546940
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 860546942}
-  - component: {fileID: 860546941}
-  m_Layer: 0
-  m_Name: TestController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &860546941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860546940}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec8098d7ddb157b449b0a4d850e6bc59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _health: {fileID: 817696591}
-  _damageAmount: 10
-  _healAmount: 10
---- !u!4 &860546942
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 860546940}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 452.23584, y: 422.31866, z: -554.05005}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &915564895
 GameObject:
   m_ObjectHideFlags: 0
@@ -1878,4 +1877,3 @@ SceneRoots:
   - {fileID: 93630097}
   - {fileID: 1709043766}
   - {fileID: 817696592}
-  - {fileID: 860546942}
